@@ -17,3 +17,31 @@ Constraints:
 Link: https://leetcode.com/problems/pascals-triangle/description/
 */
 
+/**
+ * @param {number} numRows
+ * @return {number[][]}
+ */
+const generate = function(numRows) {
+    let arr = [];
+    arr.push([1]);
+    if(numRows >= 2) {
+        arr.push([1, 1]);
+    }    
+    
+    for(let i=2; i<numRows; i++) {
+        arr.push(getPrevSum(arr[i-1]));
+    }
+    
+    return arr;
+};
+
+const getPrevSum = function(arr) {
+    const resultArr = [];
+    resultArr.push(1);
+    for(let i=0; i<arr.length - 1; i++) {
+        resultArr.push(arr[i] + arr[i+1]);
+    }
+    resultArr.push(1);
+
+    return resultArr;
+}
