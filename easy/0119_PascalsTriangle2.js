@@ -23,3 +23,34 @@ Follow up: Could you optimize your algorithm to use only O(rowIndex) extra space
 Link: https://leetcode.com/problems/pascals-triangle-ii/description/
 */
 
+/**
+ * @param {number} rowIndex
+ * @return {number[]}
+ */
+var getRow = function(rowIndex) {
+    let arr = [1];
+
+    if(rowIndex >= 1) {
+        arr = [1, 1];
+    }
+
+    for(let i=2; i<=rowIndex; i++) {
+        arr = getArrFromPrev(arr);   
+    }
+
+    return arr;
+};
+
+const getArrFromPrev = function(arr) {
+    const result = [];
+    result.push(1);
+    for(let i=0; i<arr.length-1; i++) {
+        result.push(arr[i] + arr[i+1]);
+    }
+    result.push(1);
+
+    return result;
+}
+
+
+console.log(getRow(6));
